@@ -4,8 +4,18 @@ on:
     branches: [main]
   pull_request:
 jobs:
+  detect:
+    runs-on: ubuntu-latest
+    outputs:
+      code: ${{ steps.d.outputs.code }}
+    steps:
+      - uses: actions/checkout@v4
+      - id: d
+        run: |
+          if [ -f pubspec.yaml ]; then echo "code=true" >> "$GITHUB_OUTPUT"; else echo "code=false" >> "$GITHUB_OUTPUT"; fi
   analyze-test-build:
-    if: ${{ hashFiles('pubspec.yaml') != '' }}      # skipped until the repo has a Flutter project
+    needs: detect
+    if: needs.detect.outputs.code == 'true'      # skipped until the repo has a Flutter project
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
