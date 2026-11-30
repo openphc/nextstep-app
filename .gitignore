@@ -1,0 +1,22 @@
+# Flutter / Dart
+.dart_tool/
+.flutter-plugins
+.flutter-plugins-dependencies
+.packages
+build/
+pubspec.lock.bak
+# Android
+android/.gradle/
+android/local.properties
+android/key.properties
+android/app/google-services.json
+*.jks
+*.keystore
+# IDE
+.idea/
+*.iml
+.vscode/
+.DS_Store
+# local config and secrets: never commit these (the repo is public)
+.env
+*.env
