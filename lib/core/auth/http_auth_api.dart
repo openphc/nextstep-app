@@ -49,7 +49,7 @@ class HttpAuthApi implements AuthApi {
     }
     final json = _decode(response.body);
     if (response.statusCode >= 200 && response.statusCode < 300) return json;
-    throw AuthException(_errorFor(json['code'] as String?));
+    throw AuthException(_errorFor(json['exception'], response.statusCode));
   }
 
   /// Captive portals and proxies return HTML; treat any unreadable body as an unknown error.
@@ -62,13 +62,15 @@ class HttpAuthApi implements AuthApi {
     }
   }
 
-  // shortcut: error codes are placeholders until the SPICE error envelope is fixed (OPHC-184); map them here only.
-  static AuthError _errorFor(String? code) => switch (code) {
+  /// Error body is the SPICE envelope (OPHC-184): `exception` holds a short code name.
+  // shortcut: code names are proposals until user-service agrees them in OPHC-125 PR 2; map them here only.
+  static AuthError _errorFor(Object? code, int status) => switch (code) {
         'OTP_INVALID' => AuthError.wrongOtp,
         'OTP_LOCKED' => AuthError.lockedOut,
         'USER_NOT_FOUND' || 'USER_INACTIVE' => AuthError.notRegistered,
         'RATE_LIMITED' => AuthError.rateLimited,
         'REFRESH_INVALID' => AuthError.sessionExpired,
+        _ when status == 429 => AuthError.rateLimited,
         _ => AuthError.unknown,
       };
 
