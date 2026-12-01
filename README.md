@@ -2,7 +2,17 @@
 
 The Next Step Android app for ASHA, ANM, PHC and DH staff: it shows each patient's current step and lets the worker take the next action. It does not capture clinical data. Hybrid Flutter app, installed once from the Play Store.
 
-**Status:** not started, no code yet. This repo has its structure and CI ready; the first commit of a Flutter project (`pubspec.yaml`) makes CI analyse and test it.
+**Status:** Flutter project created (OPHC-102): Flutter 3.50.1 / Dart 3.14, Android only. Login (OPHC-105) and home with search (OPHC-175) come next.
+
+## Project layout
+
+Folders are added when the first code for them lands, following [Detailed Architecture](https://mdtlabs.atlassian.net/wiki/spaces/OpenPHC/pages/815300609):
+
+* `lib/core/`: auth, API client, remote config, analytics, logging
+* `lib/features/<name>/`: worklist, referral, alerts, patient, insights, copilot, ocr. Each holds its screens and its BLoC (`flutter_bloc`)
+* `lib/integrations/micro_coaching/`: MicroCoach SDK
+
+The application ID is `org.medtroniclabs.nextstep` (OPHC-186); it cannot change after the first Play upload. Three flavours install side by side: `dev` (`.dev`, "Next Step Dev"), `staging` (`.staging`) and `prod`. Always pass `--flavor`, for example `flutter run --flavor dev`.
 
 ## What it does
 
@@ -29,7 +39,8 @@ The gateway (`/api/*`): `nextstep-user-service` (login), `nextstep-registry-serv
 flutter pub get
 flutter analyze
 flutter test
-flutter build apk --debug          # internal build
+flutter build apk --debug --flavor dev          # internal build
+flutter build appbundle --release --flavor prod  # Play build (needs android/key.properties to sign)
 ```
 
 ## CI
