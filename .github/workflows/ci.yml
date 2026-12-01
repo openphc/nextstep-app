@@ -20,11 +20,12 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - uses: subosito/flutter-action@v2
-        with: {channel: stable, cache: true}
+        with: {channel: stable, flutter-version: 3.50.1, cache: true}   # pinned (OPHC-102); bump in its own PR
       - run: flutter pub get
       - run: flutter analyze
       - run: flutter test
       - run: flutter build apk --debug
+      - run: flutter build appbundle --release   # unsigned in CI; checks the Play build (R8, manifest merge)
       - uses: actions/upload-artifact@v4
         with:
           name: nextstep-app-debug-apk
