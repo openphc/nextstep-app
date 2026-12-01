@@ -12,6 +12,7 @@ import 'core/auth/http_auth_api.dart';
 import 'core/l10n/locale_cubit.dart';
 import 'core/storage/key_value_store.dart';
 import 'features/home/home_page.dart';
+import 'features/search/member_api.dart';
 import 'features/login/login_page.dart';
 import 'l10n/app_localizations.dart';
 
@@ -22,6 +23,7 @@ Future<void> main() async {
   WidgetsFlutterBinding.ensureInitialized();
   final store = SecureKeyValueStore();
   final auth = AuthRepository(_authApi(), store);
+  final members = _apiBaseUrl.isEmpty ? FakeMemberApi() : HttpMemberApi(_apiBaseUrl, auth);
   var loggedIn = false;
   var locale = const Locale('en');
   try {
@@ -31,7 +33,7 @@ Future<void> main() async {
     // Unreadable secure storage (Keystore reset, restored data): start clean at login.
     await const FlutterSecureStorage().deleteAll().catchError((_) {});
   }
-  runApp(NextStepApp(auth: auth, locale: LocaleCubit(store, locale), loggedIn: loggedIn));
+  runApp(NextStepApp(auth: auth, members: members, locale: LocaleCubit(store, locale), loggedIn: loggedIn));
 }
 
 AuthApi _authApi() {
@@ -45,12 +47,14 @@ class NextStepApp extends StatefulWidget {
   const NextStepApp({
     super.key,
     required this.auth,
+    required this.members,
     required this.locale,
     required this.loggedIn,
     this.readSmsCode = readOtpWithUserConsent,
   });
 
   final AuthRepository auth;
+  final MemberApi members;
   final LocaleCubit locale;
   final bool loggedIn;
   final SmsCodeReader readSmsCode;
@@ -63,6 +67,7 @@ class _NextStepAppState extends State<NextStepApp> {
   late bool _loggedIn = widget.loggedIn;
 
   Future<void> _logout() async {
+    if (!_loggedIn) return; // a button tap and an ended session can both ask at once
     await widget.auth.logout();
     setState(() => _loggedIn = false);
   }
@@ -85,7 +90,7 @@ class _NextStepAppState extends State<NextStepApp> {
             ],
             theme: ThemeData(colorSchemeSeed: Colors.teal),
             home: _loggedIn
-                ? HomePage(onLogout: _logout)
+                ? HomePage(members: widget.members, onLogout: _logout)
                 : LoginPage(
                     auth: widget.auth,
                     readSmsCode: widget.readSmsCode,

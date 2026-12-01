@@ -76,8 +76,36 @@ class AppLocalizationsEn extends AppLocalizations {
   String get errorUnknown => 'Something went wrong. Please try again.';
 
   @override
-  String get loggedIn => 'You are logged in.';
+  String get logOut => 'Log out';
 
   @override
-  String get logOut => 'Log out';
+  String get searchLabel => 'Search for a patient';
+
+  @override
+  String get searchHint => 'Name or mobile number';
+
+  @override
+  String get searchIntro =>
+      'Type at least 3 letters of a name, or the first digits of a mobile number.';
+
+  @override
+  String get searchTooShort => 'Type at least 3 letters or digits.';
+
+  @override
+  String get searchMixedInput =>
+      'Search by a name or by a mobile number, not both.';
+
+  @override
+  String get searchNoResults =>
+      'No patient found. Check the spelling or try the mobile number.';
+
+  @override
+  String ageYears(int years) {
+    return '$years yrs';
+  }
+
+  @override
+  String relative(String name) {
+    return 'Relative: $name';
+  }
 }

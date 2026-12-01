@@ -212,17 +212,59 @@ abstract class AppLocalizations {
   /// **'Something went wrong. Please try again.'**
   String get errorUnknown;
 
-  /// No description provided for @loggedIn.
-  ///
-  /// In en, this message translates to:
-  /// **'You are logged in.'**
-  String get loggedIn;
-
   /// No description provided for @logOut.
   ///
   /// In en, this message translates to:
   /// **'Log out'**
   String get logOut;
+
+  /// No description provided for @searchLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Search for a patient'**
+  String get searchLabel;
+
+  /// No description provided for @searchHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Name or mobile number'**
+  String get searchHint;
+
+  /// No description provided for @searchIntro.
+  ///
+  /// In en, this message translates to:
+  /// **'Type at least 3 letters of a name, or the first digits of a mobile number.'**
+  String get searchIntro;
+
+  /// No description provided for @searchTooShort.
+  ///
+  /// In en, this message translates to:
+  /// **'Type at least 3 letters or digits.'**
+  String get searchTooShort;
+
+  /// No description provided for @searchMixedInput.
+  ///
+  /// In en, this message translates to:
+  /// **'Search by a name or by a mobile number, not both.'**
+  String get searchMixedInput;
+
+  /// No description provided for @searchNoResults.
+  ///
+  /// In en, this message translates to:
+  /// **'No patient found. Check the spelling or try the mobile number.'**
+  String get searchNoResults;
+
+  /// No description provided for @ageYears.
+  ///
+  /// In en, this message translates to:
+  /// **'{years} yrs'**
+  String ageYears(int years);
+
+  /// No description provided for @relative.
+  ///
+  /// In en, this message translates to:
+  /// **'Relative: {name}'**
+  String relative(String name);
 }
 
 class _AppLocalizationsDelegate

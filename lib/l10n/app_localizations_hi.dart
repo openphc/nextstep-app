@@ -76,8 +76,36 @@ class AppLocalizationsHi extends AppLocalizations {
   String get errorUnknown => 'कुछ गलत हो गया। कृपया फिर से कोशिश करें।';
 
   @override
-  String get loggedIn => 'आप लॉग इन हैं।';
+  String get logOut => 'लॉग आउट';
 
   @override
-  String get logOut => 'लॉग आउट';
+  String get searchLabel => 'मरीज़ खोजें';
+
+  @override
+  String get searchHint => 'नाम या मोबाइल नंबर';
+
+  @override
+  String get searchIntro =>
+      'नाम के कम से कम 3 अक्षर, या मोबाइल नंबर के शुरू के अंक लिखें।';
+
+  @override
+  String get searchTooShort => 'कम से कम 3 अक्षर या अंक लिखें।';
+
+  @override
+  String get searchMixedInput =>
+      'नाम से या मोबाइल नंबर से खोजें, दोनों एक साथ नहीं।';
+
+  @override
+  String get searchNoResults =>
+      'कोई मरीज़ नहीं मिला। नाम की स्पेलिंग जाँचें या मोबाइल नंबर से खोजें।';
+
+  @override
+  String ageYears(int years) {
+    return '$years वर्ष';
+  }
+
+  @override
+  String relative(String name) {
+    return 'रिश्तेदार: $name';
+  }
 }
