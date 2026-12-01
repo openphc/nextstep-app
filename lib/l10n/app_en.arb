@@ -6,11 +6,23 @@
   "getOtp": "Get OTP",
   "otpLabel": "OTP",
   "otpSentTo": "Enter the 6-digit OTP sent to {phone}",
-  "@otpSentTo": {"placeholders": {"phone": {"type": "String"}}},
+  "@otpSentTo": {
+    "placeholders": {
+      "phone": {
+        "type": "String"
+      }
+    }
+  },
   "logIn": "Log in",
   "resendOtp": "Resend OTP",
   "resendOtpIn": "Resend OTP in {seconds} s",
-  "@resendOtpIn": {"placeholders": {"seconds": {"type": "int"}}},
+  "@resendOtpIn": {
+    "placeholders": {
+      "seconds": {
+        "type": "int"
+      }
+    }
+  },
   "changeNumber": "Change number",
   "errorInvalidPhone": "Enter a valid 10-digit mobile number.",
   "errorInvalidOtp": "Enter the 6-digit OTP.",
@@ -21,6 +33,27 @@
   "errorNetwork": "No internet connection. Check your connection and try again.",
   "errorSessionExpired": "Your session has ended. Please log in again.",
   "errorUnknown": "Something went wrong. Please try again.",
-  "loggedIn": "You are logged in.",
-  "logOut": "Log out"
+  "logOut": "Log out",
+  "searchLabel": "Search for a patient",
+  "searchHint": "Name or mobile number",
+  "searchIntro": "Type at least 3 letters of a name, or the first digits of a mobile number.",
+  "searchTooShort": "Type at least 3 letters or digits.",
+  "searchMixedInput": "Search by a name or by a mobile number, not both.",
+  "searchNoResults": "No patient found. Check the spelling or try the mobile number.",
+  "ageYears": "{years} yrs",
+  "@ageYears": {
+    "placeholders": {
+      "years": {
+        "type": "int"
+      }
+    }
+  },
+  "relative": "Relative: {name}",
+  "@relative": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  }
 }
