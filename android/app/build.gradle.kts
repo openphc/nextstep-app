@@ -12,7 +12,7 @@ val keystoreProperties = Properties().apply {
 }
 
 android {
-    namespace = "org.openphc.nextstep_app"
+    namespace = "org.medtroniclabs.nextstep"
     compileSdk = flutter.compileSdkVersion
     ndkVersion = flutter.ndkVersion
 
@@ -22,8 +22,8 @@ android {
     }
 
     defaultConfig {
-        // Placeholder (OPHC-102): confirm before the first Play upload (OPHC-103); it can never change after publishing.
-        applicationId = "org.openphc.nextstep"
+        // Decided in OPHC-186 (follows UHIS). Permanent after the first Play upload.
+        applicationId = "org.medtroniclabs.nextstep"
         // You can update the following values to match your application needs.
         // For more information, see: https://flutter.dev/to/review-gradle-config.
         minSdk = flutter.minSdkVersion
@@ -34,6 +34,29 @@ android {
         // flag during build.
         versionCode = flutter.versionCode
         versionName = flutter.versionName
+    }
+
+    buildFeatures {
+        resValues = true
+    }
+
+    // dev and staging install next to prod on one phone, as in UHIS (OPHC-186). Build with --flavor.
+    flavorDimensions += "env"
+    productFlavors {
+        create("dev") {
+            dimension = "env"
+            applicationIdSuffix = ".dev"
+            resValue("string", "app_name", "Next Step Dev")
+        }
+        create("staging") {
+            dimension = "env"
+            applicationIdSuffix = ".staging"
+            resValue("string", "app_name", "Next Step Staging")
+        }
+        create("prod") {
+            dimension = "env"
+            resValue("string", "app_name", "Next Step")
+        }
     }
 
     signingConfigs {

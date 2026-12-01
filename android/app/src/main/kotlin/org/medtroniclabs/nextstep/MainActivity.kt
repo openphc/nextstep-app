@@ -1,4 +1,4 @@
-package org.openphc.nextstep_app
+package org.medtroniclabs.nextstep
 
 import io.flutter.embedding.android.FlutterActivity
 

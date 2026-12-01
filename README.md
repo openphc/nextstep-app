@@ -12,7 +12,7 @@ Folders are added when the first code for them lands, following [Detailed Archit
 * `lib/features/<name>/`: worklist, referral, alerts, patient, insights, copilot, ocr. Each holds its screens and its BLoC (`flutter_bloc`)
 * `lib/integrations/micro_coaching/`: MicroCoach SDK
 
-The application ID `org.openphc.nextstep` is a placeholder until OPHC-103: it cannot change after the first Play upload.
+The application ID is `org.medtroniclabs.nextstep` (OPHC-186); it cannot change after the first Play upload. Three flavours install side by side: `dev` (`.dev`, "Next Step Dev"), `staging` (`.staging`) and `prod`. Always pass `--flavor`, for example `flutter run --flavor dev`.
 
 ## What it does
 
@@ -39,7 +39,8 @@ The gateway (`/api/*`): `nextstep-user-service` (login), `nextstep-registry-serv
 flutter pub get
 flutter analyze
 flutter test
-flutter build apk --debug          # internal build
+flutter build apk --debug --flavor dev          # internal build
+flutter build appbundle --release --flavor prod  # Play build (needs android/key.properties to sign)
 ```
 
 ## CI

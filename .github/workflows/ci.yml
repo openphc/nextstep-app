@@ -24,10 +24,10 @@ jobs:
       - run: flutter pub get
       - run: flutter analyze
       - run: flutter test
-      - run: flutter build apk --debug
-      - run: flutter build appbundle --release   # unsigned in CI; checks the Play build (R8, manifest merge)
+      - run: flutter build apk --debug --flavor dev
+      - run: flutter build appbundle --release --flavor prod   # unsigned in CI; checks the Play build (R8, manifest merge)
       - uses: actions/upload-artifact@v4
         with:
           name: nextstep-app-debug-apk
-          path: build/app/outputs/flutter-apk/app-debug.apk
+          path: build/app/outputs/flutter-apk/app-dev-debug.apk
           retention-days: 14
